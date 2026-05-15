@@ -56,10 +56,10 @@ export default function PackagesSection() {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          viewport={{ once: true, margin: '30px' }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mb-10 lg:mb-14 text-center"
         >
           <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
@@ -76,11 +76,11 @@ export default function PackagesSection() {
           {packages.map((pkg, i) => (
             <motion.div
               key={pkg.name}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.65, ease: 'easeOut', delay: i * 0.1 }}
-              className={`relative flex flex-col rounded-2xl border p-7 transition-all duration-300 ${
+              viewport={{ once: true, margin: '20px' }}
+              transition={{ duration: 0.45, ease: 'easeOut', delay: i * 0.07 }}
+              className={`relative flex flex-col rounded-2xl border p-7 transition-[border-color,box-shadow] duration-300 ${
                 pkg.highlight
                   ? 'border-[#6366F1] bg-[#0D0D0D]'
                   : 'border-[#1F2937] bg-[#0D0D0D] hover:border-[#6366F1]/30'

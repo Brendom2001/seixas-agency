@@ -35,10 +35,10 @@ export default function HowItWorksSection() {
       <div className="relative max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          viewport={{ once: true, margin: '30px' }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mb-12 lg:mb-16 text-center"
         >
           <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
@@ -54,10 +54,10 @@ export default function HowItWorksSection() {
           {steps.map((step, i) => (
             <motion.div
               key={step.number}
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -12 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, ease: 'easeOut', delay: i * 0.12 }}
+              viewport={{ once: true, margin: '20px' }}
+              transition={{ duration: 0.45, ease: 'easeOut', delay: i * 0.08 }}
               className="flex gap-5"
             >
               {/* Coluna esquerda: círculo + linha conectora */}
@@ -95,10 +95,10 @@ export default function HowItWorksSection() {
             {steps.map((step, i) => (
               <motion.div
                 key={step.number}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.65, ease: 'easeOut', delay: i * 0.15 }}
+                viewport={{ once: true, margin: '20px' }}
+                transition={{ duration: 0.45, ease: 'easeOut', delay: i * 0.1 }}
                 className="flex flex-col items-center text-center"
               >
                 <div

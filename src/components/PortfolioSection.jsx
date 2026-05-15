@@ -27,12 +27,12 @@ const projects = [
 
 const container = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.12 } },
+  visible: { transition: { staggerChildren: 0.07 } },
 }
 
 const item = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: 'easeOut' } },
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
 }
 
 export default function PortfolioSection() {
@@ -49,8 +49,8 @@ export default function PortfolioSection() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          viewport={{ once: true, margin: '30px' }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mb-10 lg:mb-14 text-center"
         >
           <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
@@ -70,14 +70,14 @@ export default function PortfolioSection() {
           variants={container}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, margin: '30px' }}
           className="grid gap-6 lg:grid-cols-3"
         >
           {projects.map((proj) => (
             <motion.div
               key={proj.title}
               variants={item}
-              className="group rounded-2xl border border-[#1F2937] bg-[#0D0D0D] overflow-hidden transition-all duration-300 hover:border-[#6366F1]/35"
+              className="group rounded-2xl border border-[#1F2937] bg-[#0D0D0D] overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-[#6366F1]/35"
               onMouseEnter={(e) => {
                 e.currentTarget.style.boxShadow = '0 0 35px rgba(99,102,241,0.13)'
               }}

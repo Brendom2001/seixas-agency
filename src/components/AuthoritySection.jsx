@@ -32,10 +32,11 @@ const stats = [
   },
 ]
 
-function AnimatedCounter({ value, suffix, duration = 1600 }) {
+function AnimatedCounter({ value, suffix, duration = 1400 }) {
   const ref = useRef(null)
   const frameRef = useRef(null)
-  const isInView = useInView(ref, { once: true, margin: '-60px' })
+  // margin positivo: contador inicia antes de entrar no viewport (sem flash)
+  const isInView = useInView(ref, { once: true, margin: '30px' })
   const [count, setCount] = useState(0)
 
   useEffect(() => {
@@ -45,7 +46,6 @@ function AnimatedCounter({ value, suffix, duration = 1600 }) {
     const step = (timestamp) => {
       if (!startTime) startTime = timestamp
       const progress = Math.min((timestamp - startTime) / duration, 1)
-      // Ease-out cubic para desacelerar no final
       const eased = 1 - Math.pow(1 - progress, 3)
       setCount(Math.floor(eased * value))
       if (progress < 1) {
@@ -71,12 +71,12 @@ function AnimatedCounter({ value, suffix, duration = 1600 }) {
 
 const container = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.12 } },
+  visible: { transition: { staggerChildren: 0.07 } },
 }
 
 const item = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.65, ease: 'easeOut' } },
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: 'easeOut' } },
 }
 
 export default function AuthoritySection() {
@@ -85,10 +85,10 @@ export default function AuthoritySection() {
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          viewport={{ once: true, margin: '30px' }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mb-10 lg:mb-14 text-center"
         >
           <h2 className="font-heading text-3xl font-bold text-[#F9FAFB] sm:text-4xl">
@@ -102,15 +102,14 @@ export default function AuthoritySection() {
           variants={container}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
+          viewport={{ once: true, margin: '30px' }}
           className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6"
         >
           {stats.map((stat) => (
             <motion.div
               key={stat.label}
               variants={item}
-              whileHover={{ scale: 1.03 }}
-              className="group relative overflow-hidden rounded-2xl border border-[#1F2937] bg-[#0D0D0D] p-4 sm:p-6 transition-all duration-300 hover:border-[#6366F1]/40"
+              className="group relative overflow-hidden rounded-2xl border border-[#1F2937] bg-[#0D0D0D] p-4 sm:p-6 transition-[border-color,box-shadow] duration-300 hover:border-[#6366F1]/40"
               onMouseEnter={(e) => {
                 e.currentTarget.style.boxShadow = '0 0 30px rgba(99,102,241,0.15)'
               }}
@@ -123,7 +122,6 @@ export default function AuthoritySection() {
 
               <div className="mb-3 text-3xl">{stat.icon}</div>
 
-              {/* Número animado */}
               <div className="font-heading text-2xl font-bold text-[#6366F1] sm:text-3xl">
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </div>

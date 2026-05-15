@@ -62,8 +62,8 @@ export default function ObjectionsSection() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          viewport={{ once: true, margin: '30px' }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mb-10 lg:mb-14 text-center"
         >
           <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
@@ -81,10 +81,10 @@ export default function ObjectionsSection() {
             return (
               <motion.div
                 key={faq.question}
-                initial={{ opacity: 0, x: -30 }}
+                initial={{ opacity: 0, x: -12 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.6, ease: 'easeOut', delay: i * 0.08 }}
+                viewport={{ once: true, margin: '20px' }}
+                transition={{ duration: 0.45, ease: 'easeOut', delay: i * 0.06 }}
                 className={`rounded-2xl border bg-[#111827] transition-colors duration-300 ${
                   isOpen ? 'border-[#6366F1]/40' : 'border-[#1F2937] hover:border-[#6366F1]/20'
                 }`}

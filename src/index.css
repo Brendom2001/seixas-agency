@@ -38,8 +38,8 @@ body {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }
-.float      { animation: float 3s ease-in-out infinite; }
-.float-slow { animation: float 4s ease-in-out infinite; animation-delay: 1s; }
+.float      { animation: float 3s ease-in-out infinite; will-change: transform; }
+.float-slow { animation: float 4s ease-in-out infinite; animation-delay: 1s; will-change: transform; }
 
 /* ── Gradient text animado ── */
 @keyframes gradient-shift {
