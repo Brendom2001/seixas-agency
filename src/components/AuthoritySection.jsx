@@ -81,7 +81,7 @@ const item = {
 
 export default function AuthoritySection() {
   return (
-    <section className="bg-[#111827] px-6 py-16 lg:py-24">
+    <section className="bg-[#100D1C] px-6 py-16 lg:py-24">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -93,7 +93,7 @@ export default function AuthoritySection() {
         >
           <h2 className="font-heading text-3xl font-bold text-[#F9FAFB] sm:text-4xl">
             Por que negócios locais escolhem a{' '}
-            <span className="text-[#6366F1]">Seixas Agency</span>
+            <span className="text-[#8B5CF6]">Seixas Agency</span>
           </h2>
         </motion.div>
 
@@ -109,20 +109,20 @@ export default function AuthoritySection() {
             <motion.div
               key={stat.label}
               variants={item}
-              className="group relative overflow-hidden rounded-2xl border border-[#1F2937] bg-[#0D0D0D] p-4 sm:p-6 transition-[border-color,box-shadow] duration-300 hover:border-[#6366F1]/40"
+              className="group relative overflow-hidden rounded-2xl border border-[#1E1830] bg-[#09080F] p-4 sm:p-6 transition-[border-color,box-shadow] duration-300 hover:border-[#8B5CF6]/40"
               onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow = '0 0 30px rgba(99,102,241,0.15)'
+                e.currentTarget.style.boxShadow = '0 0 30px rgba(139,92,246,0.15)'
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.boxShadow = 'none'
               }}
             >
               {/* Glow corner */}
-              <div className="pointer-events-none absolute -top-10 -right-10 h-24 w-24 rounded-full bg-[#6366F1] opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-10" />
+              <div className="pointer-events-none absolute -top-10 -right-10 h-24 w-24 rounded-full bg-[#8B5CF6] opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-10" />
 
               <div className="mb-3 text-3xl">{stat.icon}</div>
 
-              <div className="font-heading text-2xl font-bold text-[#6366F1] sm:text-3xl">
+              <div className="font-heading text-2xl font-bold text-[#8B5CF6] sm:text-3xl">
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </div>
 

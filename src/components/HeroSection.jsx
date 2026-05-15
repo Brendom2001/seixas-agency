@@ -15,12 +15,12 @@ export default function HeroSection() {
   return (
     <section
       className="relative min-h-screen flex items-center px-6 py-24 lg:py-32 overflow-hidden"
-      style={{ background: 'linear-gradient(140deg, #0D0D0D 0%, #0e1118 60%, #111827 100%)' }}
+      style={{ background: 'linear-gradient(140deg, #09080F 0%, #0C0A18 60%, #100D1C 100%)' }}
     >
       {/* Background glows */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] rounded-full bg-[#6366F1] opacity-[0.07] blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full bg-[#818CF8] opacity-[0.05] blur-[90px]" />
+        <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] rounded-full bg-[#8B5CF6] opacity-[0.07] blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-72 h-72 rounded-full bg-[#A78BFA] opacity-[0.05] blur-[90px]" />
       </div>
 
       <div className="relative max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -32,10 +32,10 @@ export default function HeroSection() {
             animate="visible"
             custom={0}
             variants={fadeUp}
-            className="inline-flex items-center gap-2 mb-8 rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-2"
+            className="inline-flex items-center gap-2 mb-8 rounded-full border border-[#8B5CF6]/25 bg-[#8B5CF6]/10 px-4 py-2"
           >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#6366F1]" />
-            <span className="text-sm font-medium text-[#818CF8]">✦ Mais de 20 sites entregues</span>
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#8B5CF6]" />
+            <span className="text-sm font-medium text-[#A78BFA]">✦ Mais de 20 sites entregues</span>
           </motion.div>
 
           {/* Headline */}
@@ -75,7 +75,7 @@ export default function HeroSection() {
               'Focado em converter visitantes em clientes',
             ].map((item) => (
               <li key={item} className="flex items-center gap-3">
-                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-[#6366F1]/40 bg-[#6366F1]/15 text-xs font-bold text-[#818CF8]">
+                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 text-xs font-bold text-[#A78BFA]">
                   ✓
                 </span>
                 <span className="text-[#F9FAFB]">{item}</span>
@@ -93,8 +93,8 @@ export default function HeroSection() {
             transition={{ duration: 0.6, delay: 0.45, ease: 'easeOut' }}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex min-h-[56px] items-center gap-3 rounded-2xl bg-[#6366F1] px-8 py-4 font-heading text-lg font-bold text-white transition-colors duration-300 hover:bg-[#818CF8]"
-            style={{ boxShadow: '0 0 32px rgba(99,102,241,0.45)' }}
+            className="inline-flex min-h-[56px] items-center gap-3 rounded-2xl bg-[#8B5CF6] px-8 py-4 font-heading text-lg font-bold text-white transition-colors duration-300 hover:bg-[#A78BFA]"
+            style={{ boxShadow: '0 0 32px rgba(139,92,246,0.45)' }}
           >
             <WhatsAppIcon className="h-6 w-6 flex-shrink-0" />
             Quero um site que vende
@@ -114,9 +114,9 @@ export default function HeroSection() {
             ].map((s) => (
               <div
                 key={s.label}
-                className="rounded-xl border border-[#1F2937] bg-[#111827] p-3 text-center"
+                className="rounded-xl border border-[#1E1830] bg-[#100D1C] p-3 text-center"
               >
-                <div className="font-heading text-base font-bold text-[#6366F1]">{s.number}</div>
+                <div className="font-heading text-base font-bold text-[#8B5CF6]">{s.number}</div>
                 <div className="mt-0.5 text-[11px] leading-tight text-[#9CA3AF]">{s.label}</div>
               </div>
             ))}
@@ -133,17 +133,17 @@ export default function HeroSection() {
           <div className="relative">
             {/* Browser card */}
             <div
-              className="w-[460px] overflow-hidden rounded-2xl border border-[#1F2937] bg-[#111827]"
-              style={{ boxShadow: '0 0 70px rgba(99,102,241,0.12), 0 25px 60px rgba(0,0,0,0.5)' }}
+              className="w-[460px] overflow-hidden rounded-2xl border border-[#1E1830] bg-[#100D1C]"
+              style={{ boxShadow: '0 0 70px rgba(139,92,246,0.12), 0 25px 60px rgba(0,0,0,0.5)' }}
             >
               {/* Browser chrome */}
-              <div className="flex items-center gap-3 border-b border-[#1F2937] bg-[#0D0D0D] px-4 py-3">
+              <div className="flex items-center gap-3 border-b border-[#1E1830] bg-[#09080F] px-4 py-3">
                 <div className="flex gap-1.5">
                   <div className="h-3 w-3 rounded-full bg-red-500/60" />
                   <div className="h-3 w-3 rounded-full bg-yellow-500/60" />
                   <div className="h-3 w-3 rounded-full bg-green-500/60" />
                 </div>
-                <div className="ml-2 flex-1 rounded-md bg-[#1F2937] px-3 py-1 text-xs text-[#9CA3AF]">
+                <div className="ml-2 flex-1 rounded-md bg-[#1E1830] px-3 py-1 text-xs text-[#9CA3AF]">
                   clinicadra.com.br
                 </div>
               </div>
@@ -155,34 +155,34 @@ export default function HeroSection() {
               />
               {/* Content skeleton */}
               <div className="p-5 space-y-3">
-                <div className="h-5 w-3/4 rounded-full bg-[#1F2937]" />
-                <div className="h-3.5 w-full rounded-full bg-[#1F2937]" />
-                <div className="h-3.5 w-5/6 rounded-full bg-[#1F2937]" />
+                <div className="h-5 w-3/4 rounded-full bg-[#1E1830]" />
+                <div className="h-3.5 w-full rounded-full bg-[#1E1830]" />
+                <div className="h-3.5 w-5/6 rounded-full bg-[#1E1830]" />
                 <div className="mt-5 flex items-center gap-3">
                   <div
-                    className="h-10 w-36 rounded-xl border border-[#6366F1]/40 bg-[#6366F1]/20"
+                    className="h-10 w-36 rounded-xl border border-[#8B5CF6]/40 bg-[#8B5CF6]/20"
                   />
-                  <div className="h-10 w-10 rounded-xl bg-[#1F2937]" />
+                  <div className="h-10 w-10 rounded-xl bg-[#1E1830]" />
                 </div>
               </div>
             </div>
 
             {/* Floating badge — top right */}
             <div
-              className="float absolute -top-5 -right-8 flex items-center gap-3 rounded-2xl border border-[#1F2937] bg-[#111827] px-4 py-3"
-              style={{ boxShadow: '0 0 25px rgba(99,102,241,0.2)' }}
+              className="float absolute -top-5 -right-8 flex items-center gap-3 rounded-2xl border border-[#1E1830] bg-[#100D1C] px-4 py-3"
+              style={{ boxShadow: '0 0 25px rgba(139,92,246,0.2)' }}
             >
               <span className="text-2xl">📈</span>
               <div>
                 <div className="text-xs text-[#9CA3AF]">Novos clientes</div>
-                <div className="text-sm font-bold text-[#6366F1]">+3 via WhatsApp</div>
+                <div className="text-sm font-bold text-[#8B5CF6]">+3 via WhatsApp</div>
               </div>
             </div>
 
             {/* Floating badge — bottom left */}
             <div
-              className="float-slow absolute -bottom-5 -left-10 flex items-center gap-3 rounded-2xl border border-[#1F2937] bg-[#111827] px-4 py-3"
-              style={{ boxShadow: '0 0 25px rgba(99,102,241,0.2)' }}
+              className="float-slow absolute -bottom-5 -left-10 flex items-center gap-3 rounded-2xl border border-[#1E1830] bg-[#100D1C] px-4 py-3"
+              style={{ boxShadow: '0 0 25px rgba(139,92,246,0.2)' }}
             >
               <span className="text-2xl">⚡</span>
               <div>

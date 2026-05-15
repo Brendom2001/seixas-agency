@@ -39,10 +39,10 @@ export default function PortfolioSection() {
   return (
     <section
       className="px-6 py-16 lg:py-24 relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #111827 0%, #0D0D0D 100%)' }}
+      style={{ background: 'linear-gradient(180deg, #100D1C 0%, #09080F 100%)' }}
     >
       {/* Glow de fundo */}
-      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-[#6366F1] opacity-[0.04] blur-[130px]" />
+      <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full bg-[#8B5CF6] opacity-[0.04] blur-[130px]" />
 
       <div className="relative max-w-6xl mx-auto">
         {/* Header */}
@@ -53,12 +53,12 @@ export default function PortfolioSection() {
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mb-10 lg:mb-14 text-center"
         >
-          <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
+          <span className="mb-4 inline-block rounded-full border border-[#8B5CF6]/25 bg-[#8B5CF6]/10 px-4 py-1.5 text-sm font-medium text-[#A78BFA]">
             Projetos entregues
           </span>
           <h2 className="font-heading text-3xl font-bold text-[#F9FAFB] sm:text-4xl">
             Sites que já estão{' '}
-            <span className="text-[#6366F1]">gerando resultado</span>
+            <span className="text-[#8B5CF6]">gerando resultado</span>
           </h2>
           <p className="mt-4 text-[#9CA3AF] max-w-lg mx-auto text-base">
             Cada projeto é único e desenvolvido para o segmento específico do cliente.
@@ -77,9 +77,9 @@ export default function PortfolioSection() {
             <motion.div
               key={proj.title}
               variants={item}
-              className="group rounded-2xl border border-[#1F2937] bg-[#0D0D0D] overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-[#6366F1]/35"
+              className="group rounded-2xl border border-[#1E1830] bg-[#09080F] overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-[#8B5CF6]/35"
               onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow = '0 0 35px rgba(99,102,241,0.13)'
+                e.currentTarget.style.boxShadow = '0 0 35px rgba(139,92,246,0.13)'
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.boxShadow = 'none'
@@ -95,16 +95,16 @@ export default function PortfolioSection() {
                 />
                 {/* Tag sobre a imagem */}
                 <div className="absolute top-3 left-3">
-                  <span className="rounded-full bg-[#6366F1]/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
+                  <span className="rounded-full bg-[#8B5CF6]/90 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
                     {proj.tag}
                   </span>
                 </div>
                 {/* Stat badge — canto inferior direito */}
                 <div className="absolute bottom-3 right-3 rounded-xl border border-white/10 bg-black/60 px-3 py-1.5 backdrop-blur-sm">
-                  <span className="text-xs font-bold text-[#818CF8]">{proj.stat}</span>
+                  <span className="text-xs font-bold text-[#A78BFA]">{proj.stat}</span>
                 </div>
                 {/* Gradiente na base da imagem */}
-                <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#0D0D0D] to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#09080F] to-transparent" />
               </div>
 
               {/* Conteúdo */}
@@ -118,7 +118,7 @@ export default function PortfolioSection() {
                   href={WA_MAIN}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#6366F1] transition-colors duration-200 hover:text-[#818CF8]"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#8B5CF6] transition-colors duration-200 hover:text-[#A78BFA]"
                 >
                   Quero um similar
                   <span className="transition-transform duration-200 group-hover:translate-x-1 inline-block">

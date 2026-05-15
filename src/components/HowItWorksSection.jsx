@@ -25,11 +25,11 @@ export default function HowItWorksSection() {
   return (
     <section
       className="px-6 py-16 lg:py-24 relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #0D0D0D 0%, #111827 100%)' }}
+      style={{ background: 'linear-gradient(180deg, #09080F 0%, #100D1C 100%)' }}
     >
       {/* Background glow */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-[#6366F1] opacity-[0.04] blur-[120px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] rounded-full bg-[#8B5CF6] opacity-[0.04] blur-[120px]" />
       </div>
 
       <div className="relative max-w-6xl mx-auto">
@@ -41,7 +41,7 @@ export default function HowItWorksSection() {
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mb-12 lg:mb-16 text-center"
         >
-          <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
+          <span className="mb-4 inline-block rounded-full border border-[#8B5CF6]/25 bg-[#8B5CF6]/10 px-4 py-1.5 text-sm font-medium text-[#A78BFA]">
             Como funciona
           </span>
           <h2 className="font-heading text-3xl font-bold text-[#F9FAFB] sm:text-4xl">
@@ -63,14 +63,14 @@ export default function HowItWorksSection() {
               {/* Coluna esquerda: círculo + linha conectora */}
               <div className="flex flex-col items-center flex-shrink-0">
                 <div
-                  className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#6366F1] bg-[#0D0D0D] font-heading text-lg font-bold text-[#6366F1] z-10"
-                  style={{ boxShadow: '0 0 20px rgba(99,102,241,0.3)' }}
+                  className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#8B5CF6] bg-[#09080F] font-heading text-lg font-bold text-[#8B5CF6] z-10"
+                  style={{ boxShadow: '0 0 20px rgba(139,92,246,0.3)' }}
                 >
                   {step.number}
                 </div>
                 {/* Linha conectora — só aparece entre os steps */}
                 {i < steps.length - 1 && (
-                  <div className="mt-1 w-px flex-1 min-h-[40px] bg-gradient-to-b from-[#6366F1]/40 to-transparent" />
+                  <div className="mt-1 w-px flex-1 min-h-[40px] bg-gradient-to-b from-[#8B5CF6]/40 to-transparent" />
                 )}
               </div>
 
@@ -89,7 +89,7 @@ export default function HowItWorksSection() {
         {/* ── Desktop: timeline horizontal ── */}
         <div className="hidden lg:block relative">
           {/* Linha conectora horizontal */}
-          <div className="absolute top-12 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#6366F1]/30 to-transparent" />
+          <div className="absolute top-12 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/30 to-transparent" />
 
           <div className="grid lg:grid-cols-3 lg:gap-8">
             {steps.map((step, i) => (
@@ -102,8 +102,8 @@ export default function HowItWorksSection() {
                 className="flex flex-col items-center text-center"
               >
                 <div
-                  className="relative z-10 mb-6 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#6366F1] bg-[#0D0D0D] font-heading text-lg font-bold text-[#6366F1]"
-                  style={{ boxShadow: '0 0 20px rgba(99,102,241,0.3)' }}
+                  className="relative z-10 mb-6 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#8B5CF6] bg-[#09080F] font-heading text-lg font-bold text-[#8B5CF6]"
+                  style={{ boxShadow: '0 0 20px rgba(139,92,246,0.3)' }}
                 >
                   {step.number}
                 </div>

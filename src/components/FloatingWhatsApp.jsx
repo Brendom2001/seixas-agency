@@ -6,13 +6,13 @@ export default function FloatingWhatsApp() {
   return (
     <>
       {/* Mobile: fixed bottom CTA bar */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 p-3 backdrop-blur-md bg-[#0D0D0D]/90 border-t border-[#1F2937]">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 p-3 backdrop-blur-md bg-[#09080F]/90 border-t border-[#1E1830]">
         <a
           href={WA_MAIN}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl bg-[#6366F1] font-heading text-base font-bold text-white transition-all duration-300 active:scale-95"
-          style={{ boxShadow: '0 0 20px rgba(99,102,241,0.45)' }}
+          className="flex min-h-[52px] w-full items-center justify-center gap-3 rounded-xl bg-[#8B5CF6] font-heading text-base font-bold text-white transition-all duration-300 active:scale-95"
+          style={{ boxShadow: '0 0 20px rgba(139,92,246,0.45)' }}
         >
           <WhatsAppIcon className="h-5 w-5 flex-shrink-0" />
           Quero um site que vende

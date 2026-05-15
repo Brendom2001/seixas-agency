@@ -7,7 +7,7 @@ const testimonials = [
     role: 'Dentista',
     city: 'Novo Hamburgo, RS',
     avatar: 'AL',
-    avatarBg: '#6366F1',
+    avatarBg: '#8B5CF6',
     text: 'Em menos de uma semana tinha meu site no ar. Em 15 dias já recebi 3 novos pacientes pelo WhatsApp. O design ficou exatamente como eu imaginei, profissional e moderno.',
     stars: 5,
   },
@@ -16,7 +16,7 @@ const testimonials = [
     role: 'Nutricionista',
     city: 'Sapiranga, RS',
     avatar: 'JF',
-    avatarBg: '#818CF8',
+    avatarBg: '#A78BFA',
     text: 'Profissional, rápida e entregou exatamente o que eu precisava. Meu agendamento aumentou muito depois que o site ficou no ar. Vale cada centavo investido.',
     stars: 5,
   },
@@ -25,7 +25,7 @@ const testimonials = [
     role: 'Fisioterapeuta',
     city: 'Canoas, RS',
     avatar: 'CM',
-    avatarBg: '#4F46E5',
+    avatarBg: '#7C3AED',
     text: 'Não entendia nada de site, mas tudo foi explicado e resolvido de forma simples. Em menos de 7 dias estava no ar. Super recomendo para qualquer profissional da saúde.',
     stars: 5,
   },
@@ -45,10 +45,10 @@ function StarRating() {
 
 function TestimonialCard({ t }) {
   return (
-    <div className="flex flex-col rounded-2xl border border-[#1F2937] bg-[#0D0D0D] p-7 h-full">
+    <div className="flex flex-col rounded-2xl border border-[#1E1830] bg-[#09080F] p-7 h-full">
       <StarRating />
       <p className="my-5 flex-1 text-sm leading-relaxed text-[#9CA3AF]">"{t.text}"</p>
-      <div className="flex items-center gap-3 border-t border-[#1F2937] pt-5">
+      <div className="flex items-center gap-3 border-t border-[#1E1830] pt-5">
         <div
           className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold text-white"
           style={{ backgroundColor: t.avatarBg }}
@@ -104,7 +104,7 @@ export default function TestimonialsSection() {
   }
 
   return (
-    <section className="bg-[#111827] px-6 py-16 lg:py-24">
+    <section className="bg-[#100D1C] px-6 py-16 lg:py-24">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -114,7 +114,7 @@ export default function TestimonialsSection() {
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mb-10 lg:mb-14 text-center"
         >
-          <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
+          <span className="mb-4 inline-block rounded-full border border-[#8B5CF6]/25 bg-[#8B5CF6]/10 px-4 py-1.5 text-sm font-medium text-[#A78BFA]">
             Depoimentos
           </span>
           <h2 className="font-heading text-3xl font-bold text-[#F9FAFB] sm:text-4xl">
@@ -149,8 +149,8 @@ export default function TestimonialsSection() {
                 aria-label={`Ir para depoimento ${i + 1}`}
                 className={`rounded-full transition-all duration-300 ${
                   i === active
-                    ? 'w-6 h-2 bg-[#6366F1]'
-                    : 'w-2 h-2 bg-[#374151] hover:bg-[#6366F1]/50'
+                    ? 'w-6 h-2 bg-[#8B5CF6]'
+                    : 'w-2 h-2 bg-[#2E2245] hover:bg-[#8B5CF6]/50'
                 }`}
               />
             ))}
@@ -171,7 +171,7 @@ export default function TestimonialsSection() {
               variants={item}
               className="transition-[border-color,box-shadow] duration-300"
               onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow = '0 0 30px rgba(99,102,241,0.1)'
+                e.currentTarget.style.boxShadow = '0 0 30px rgba(139,92,246,0.1)'
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.boxShadow = 'none'

@@ -16,11 +16,11 @@ const doubled = [...items, ...items]
 
 export default function MarqueeSection() {
   return (
-    <div className="relative overflow-hidden border-y border-[#1F2937] bg-[#0D0D0D] py-4">
+    <div className="relative overflow-hidden border-y border-[#1E1830] bg-[#09080F] py-4">
       {/* Fade esquerda */}
-      <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r from-[#0D0D0D] to-transparent" />
+      <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-r from-[#09080F] to-transparent" />
       {/* Fade direita */}
-      <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l from-[#0D0D0D] to-transparent" />
+      <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-20 z-10 bg-gradient-to-l from-[#09080F] to-transparent" />
 
       <div className="marquee-track" aria-hidden="true">
         {doubled.map((item, i) => (
@@ -30,7 +30,7 @@ export default function MarqueeSection() {
           >
             <span className="text-xl leading-none">{item.icon}</span>
             <span className="text-sm font-medium">{item.label}</span>
-            <span className="ml-4 text-[#374151]">·</span>
+            <span className="ml-4 text-[#2E2245]">·</span>
           </div>
         ))}
       </div>

@@ -23,7 +23,7 @@ export default function TargetAudienceSection() {
   return (
     <section
       className="px-6 py-16 lg:py-24"
-      style={{ background: 'linear-gradient(180deg, #111827 0%, #0D0D0D 100%)' }}
+      style={{ background: 'linear-gradient(180deg, #100D1C 0%, #09080F 100%)' }}
     >
       <div className="max-w-6xl mx-auto">
         {/* Header */}
@@ -34,12 +34,12 @@ export default function TargetAudienceSection() {
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mb-4 text-center"
         >
-          <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
+          <span className="mb-4 inline-block rounded-full border border-[#8B5CF6]/25 bg-[#8B5CF6]/10 px-4 py-1.5 text-sm font-medium text-[#A78BFA]">
             Para quem é
           </span>
           <h2 className="font-heading text-3xl font-bold text-[#F9FAFB] sm:text-4xl">
             Feito para quem não tem{' '}
-            <span className="text-[#6366F1]">tempo a perder</span>
+            <span className="text-[#8B5CF6]">tempo a perder</span>
           </h2>
         </motion.div>
 
@@ -65,9 +65,9 @@ export default function TargetAudienceSection() {
             <motion.div
               key={a.name}
               variants={item}
-              className="group flex flex-col items-center rounded-2xl border border-[#1F2937] bg-[#111827] p-4 sm:p-6 text-center transition-[border-color,box-shadow] duration-300 hover:border-[#6366F1]/30 cursor-default"
+              className="group flex flex-col items-center rounded-2xl border border-[#1E1830] bg-[#100D1C] p-4 sm:p-6 text-center transition-[border-color,box-shadow] duration-300 hover:border-[#8B5CF6]/30 cursor-default"
               onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow = '0 0 25px rgba(99,102,241,0.12)'
+                e.currentTarget.style.boxShadow = '0 0 25px rgba(139,92,246,0.12)'
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.boxShadow = 'none'

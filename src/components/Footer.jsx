@@ -3,13 +3,13 @@ import { WA_MAIN } from '../constants'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#1F2937] bg-[#0D0D0D] px-6 py-12 pb-28 md:pb-12">
+    <footer className="border-t border-[#1E1830] bg-[#09080F] px-6 py-12 pb-28 md:pb-12">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col items-center gap-8 text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
           {/* Brand */}
           <div className="max-w-xs">
             <div className="font-heading mb-1 text-xl font-bold text-[#F9FAFB]">
-              Seixas <span className="text-[#6366F1]">Agency</span>
+              Seixas <span className="text-[#8B5CF6]">Agency</span>
             </div>
             <p className="text-sm text-[#9CA3AF]">Sites que convertem.</p>
           </div>
@@ -32,7 +32,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 border-t border-[#1F2937] pt-6 text-center text-xs text-[#9CA3AF]">
+        <div className="mt-10 border-t border-[#1E1830] pt-6 text-center text-xs text-[#9CA3AF]">
           © 2025 Seixas Agency. Todos os direitos reservados.
         </div>
       </div>

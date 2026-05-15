@@ -29,7 +29,7 @@ export default function App() {
         {loading && <Preloader />}
       </AnimatePresence>
 
-      <div className="overflow-x-hidden bg-[#0D0D0D]">
+      <div className="overflow-x-hidden bg-[#09080F]">
         <HeroSection />
         <MarqueeSection />
         <AuthoritySection />

@@ -10,7 +10,7 @@ export default function FinalCTA() {
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(135deg, #1e1b4b 0%, #312e81 30%, #4338ca 60%, #6366f1 100%)',
+            'linear-gradient(135deg, #1a0e3b 0%, #2d1b69 30%, #6d28d9 60%, #8b5cf6 100%)',
         }}
       />
 
@@ -56,7 +56,7 @@ export default function FinalCTA() {
             rel="noopener noreferrer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
-            className="pulse-glow inline-flex min-h-[60px] items-center gap-3 rounded-2xl bg-white px-10 py-4 font-heading text-xl font-bold text-[#4338CA] transition-all duration-300 hover:bg-white/95"
+            className="pulse-glow inline-flex min-h-[60px] items-center gap-3 rounded-2xl bg-white px-10 py-4 font-heading text-xl font-bold text-[#6D28D9] transition-all duration-300 hover:bg-white/95"
           >
             <WhatsAppIcon className="h-7 w-7" />
             Quero um site que vende

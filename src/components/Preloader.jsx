@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 export default function Preloader() {
   return (
     <motion.div
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0D0D0D]"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#09080F]"
       exit={{ opacity: 0, transition: { duration: 0.5, ease: 'easeInOut' } }}
     >
       <motion.div
@@ -13,7 +13,7 @@ export default function Preloader() {
         className="text-center"
       >
         <div className="font-heading text-3xl font-bold text-[#F9FAFB] mb-5 tracking-tight">
-          Seixas <span className="text-[#6366F1]">Agency</span>
+          Seixas <span className="text-[#8B5CF6]">Agency</span>
         </div>
 
         {/* Três pontos pulsando */}
@@ -21,7 +21,7 @@ export default function Preloader() {
           {[0, 1, 2].map((i) => (
             <motion.div
               key={i}
-              className="h-2 w-2 rounded-full bg-[#6366F1]"
+              className="h-2 w-2 rounded-full bg-[#8B5CF6]"
               animate={{ opacity: [0.25, 1, 0.25], scale: [0.8, 1, 0.8] }}
               transition={{
                 duration: 1,

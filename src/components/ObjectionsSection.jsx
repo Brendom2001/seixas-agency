@@ -33,7 +33,7 @@ function ChevronIcon({ open }) {
     <motion.svg
       animate={{ rotate: open ? 180 : 0 }}
       transition={{ duration: 0.25, ease: 'easeInOut' }}
-      className="h-5 w-5 flex-shrink-0 text-[#6366F1]"
+      className="h-5 w-5 flex-shrink-0 text-[#8B5CF6]"
       viewBox="0 0 20 20"
       fill="none"
       stroke="currentColor"
@@ -52,10 +52,10 @@ export default function ObjectionsSection() {
   return (
     <section
       className="px-6 py-16 lg:py-24 relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg, #0D0D0D 0%, #111827 100%)' }}
+      style={{ background: 'linear-gradient(180deg, #09080F 0%, #100D1C 100%)' }}
     >
       {/* Background glow */}
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-[#6366F1] opacity-[0.04] blur-[100px]" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-[#8B5CF6] opacity-[0.04] blur-[100px]" />
 
       <div className="relative max-w-6xl mx-auto">
         {/* Header */}
@@ -66,7 +66,7 @@ export default function ObjectionsSection() {
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mb-10 lg:mb-14 text-center"
         >
-          <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
+          <span className="mb-4 inline-block rounded-full border border-[#8B5CF6]/25 bg-[#8B5CF6]/10 px-4 py-1.5 text-sm font-medium text-[#A78BFA]">
             Perguntas frequentes
           </span>
           <h2 className="font-heading text-3xl font-bold text-[#F9FAFB] sm:text-4xl">
@@ -85,10 +85,10 @@ export default function ObjectionsSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: '20px' }}
                 transition={{ duration: 0.45, ease: 'easeOut', delay: i * 0.06 }}
-                className={`rounded-2xl border bg-[#111827] transition-colors duration-300 ${
-                  isOpen ? 'border-[#6366F1]/40' : 'border-[#1F2937] hover:border-[#6366F1]/20'
+                className={`rounded-2xl border bg-[#100D1C] transition-colors duration-300 ${
+                  isOpen ? 'border-[#8B5CF6]/40' : 'border-[#1E1830] hover:border-[#8B5CF6]/20'
                 }`}
-                style={isOpen ? { boxShadow: '0 0 25px rgba(99,102,241,0.08)' } : {}}
+                style={isOpen ? { boxShadow: '0 0 25px rgba(139,92,246,0.08)' } : {}}
               >
                 {/* Cabeçalho clicável */}
                 <button
@@ -96,7 +96,7 @@ export default function ObjectionsSection() {
                   className="flex w-full items-center gap-4 p-6 text-left"
                   aria-expanded={isOpen}
                 >
-                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[#6366F1]/15 text-2xl border border-[#6366F1]/20">
+                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[#8B5CF6]/15 text-2xl border border-[#8B5CF6]/20">
                     {faq.icon}
                   </div>
                   <h3 className="font-heading flex-1 text-base font-bold text-[#F9FAFB] sm:text-lg">
