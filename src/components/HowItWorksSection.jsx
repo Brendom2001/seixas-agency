@@ -24,7 +24,7 @@ const steps = [
 export default function HowItWorksSection() {
   return (
     <section
-      className="px-6 py-24 relative overflow-hidden"
+      className="px-6 py-16 lg:py-24 relative overflow-hidden"
       style={{ background: 'linear-gradient(180deg, #0D0D0D 0%, #111827 100%)' }}
     >
       {/* Background glow */}
@@ -39,7 +39,7 @@ export default function HowItWorksSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mb-16 text-center"
+          className="mb-12 lg:mb-16 text-center"
         >
           <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
             Como funciona
@@ -49,12 +49,49 @@ export default function HowItWorksSection() {
           </h2>
         </motion.div>
 
-        {/* Steps — desktop: horizontal timeline, mobile: vertical */}
-        <div className="relative">
-          {/* Connecting line — desktop only */}
-          <div className="absolute top-12 left-0 right-0 hidden h-px bg-gradient-to-r from-transparent via-[#6366F1]/30 to-transparent lg:block" />
+        {/* ── Mobile: timeline vertical alinhada ── */}
+        <div className="lg:hidden space-y-0">
+          {steps.map((step, i) => (
+            <motion.div
+              key={step.number}
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.6, ease: 'easeOut', delay: i * 0.12 }}
+              className="flex gap-5"
+            >
+              {/* Coluna esquerda: círculo + linha conectora */}
+              <div className="flex flex-col items-center flex-shrink-0">
+                <div
+                  className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#6366F1] bg-[#0D0D0D] font-heading text-lg font-bold text-[#6366F1] z-10"
+                  style={{ boxShadow: '0 0 20px rgba(99,102,241,0.3)' }}
+                >
+                  {step.number}
+                </div>
+                {/* Linha conectora — só aparece entre os steps */}
+                {i < steps.length - 1 && (
+                  <div className="mt-1 w-px flex-1 min-h-[40px] bg-gradient-to-b from-[#6366F1]/40 to-transparent" />
+                )}
+              </div>
 
-          <div className="grid gap-10 lg:grid-cols-3 lg:gap-8">
+              {/* Conteúdo à direita */}
+              <div className={`flex-1 pt-1 ${i < steps.length - 1 ? 'pb-8' : ''}`}>
+                <div className="mb-3 text-3xl">{step.icon}</div>
+                <h3 className="font-heading mb-2 text-lg font-bold text-[#F9FAFB]">
+                  {step.title}
+                </h3>
+                <p className="text-[#9CA3AF] leading-relaxed text-sm">{step.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* ── Desktop: timeline horizontal ── */}
+        <div className="hidden lg:block relative">
+          {/* Linha conectora horizontal */}
+          <div className="absolute top-12 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#6366F1]/30 to-transparent" />
+
+          <div className="grid lg:grid-cols-3 lg:gap-8">
             {steps.map((step, i) => (
               <motion.div
                 key={step.number}
@@ -62,25 +99,15 @@ export default function HowItWorksSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.65, ease: 'easeOut', delay: i * 0.15 }}
-                className="relative flex flex-col items-center text-center lg:items-center"
+                className="flex flex-col items-center text-center"
               >
-                {/* Vertical connector line — mobile only */}
-                {i < steps.length - 1 && (
-                  <div className="absolute left-6 top-14 h-full w-px bg-gradient-to-b from-[#6366F1]/30 to-transparent lg:hidden" />
-                )}
-
-                {/* Step circle */}
                 <div
-                  className="relative z-10 mb-6 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#6366F1] bg-[#0D0D0D] text-lg font-bold font-heading text-[#6366F1]"
+                  className="relative z-10 mb-6 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#6366F1] bg-[#0D0D0D] font-heading text-lg font-bold text-[#6366F1]"
                   style={{ boxShadow: '0 0 20px rgba(99,102,241,0.3)' }}
                 >
                   {step.number}
                 </div>
-
-                {/* Icon */}
                 <div className="mb-4 text-4xl">{step.icon}</div>
-
-                {/* Content */}
                 <h3 className="font-heading mb-3 text-xl font-bold text-[#F9FAFB]">
                   {step.title}
                 </h3>

@@ -51,7 +51,7 @@ export default function ObjectionsSection() {
 
   return (
     <section
-      className="px-6 py-24 relative overflow-hidden"
+      className="px-6 py-16 lg:py-24 relative overflow-hidden"
       style={{ background: 'linear-gradient(180deg, #0D0D0D 0%, #111827 100%)' }}
     >
       {/* Background glow */}
@@ -64,7 +64,7 @@ export default function ObjectionsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mb-14 text-center"
+          className="mb-10 lg:mb-14 text-center"
         >
           <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
             Perguntas frequentes

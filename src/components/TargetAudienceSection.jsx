@@ -22,7 +22,7 @@ const item = {
 export default function TargetAudienceSection() {
   return (
     <section
-      className="px-6 py-24"
+      className="px-6 py-16 lg:py-24"
       style={{ background: 'linear-gradient(180deg, #111827 0%, #0D0D0D 100%)' }}
     >
       <div className="max-w-6xl mx-auto">
@@ -48,7 +48,7 @@ export default function TargetAudienceSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.6, delay: 0.1, ease: 'easeOut' }}
-          className="mb-14 text-center text-[#9CA3AF] text-base max-w-lg mx-auto"
+          className="mb-10 lg:mb-14 text-center text-[#9CA3AF] text-base max-w-lg mx-auto"
         >
           Atendemos negócios locais que precisam de resultado, não de complicação.
         </motion.p>
@@ -66,7 +66,7 @@ export default function TargetAudienceSection() {
               key={a.name}
               variants={item}
               whileHover={{ scale: 1.05, y: -4 }}
-              className="group flex flex-col items-center rounded-2xl border border-[#1F2937] bg-[#111827] p-6 text-center transition-all duration-300 hover:border-[#6366F1]/30 cursor-default"
+              className="group flex flex-col items-center rounded-2xl border border-[#1F2937] bg-[#111827] p-4 sm:p-6 text-center transition-all duration-300 hover:border-[#6366F1]/30 cursor-default"
               style={{ transition: 'all 0.3s' }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.boxShadow = '0 0 25px rgba(99,102,241,0.12)'

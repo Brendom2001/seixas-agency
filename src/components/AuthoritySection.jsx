@@ -81,7 +81,7 @@ const item = {
 
 export default function AuthoritySection() {
   return (
-    <section className="bg-[#111827] px-6 py-24">
+    <section className="bg-[#111827] px-6 py-16 lg:py-24">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -89,7 +89,7 @@ export default function AuthoritySection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mb-14 text-center"
+          className="mb-10 lg:mb-14 text-center"
         >
           <h2 className="font-heading text-3xl font-bold text-[#F9FAFB] sm:text-4xl">
             Por que negócios locais escolhem a{' '}
@@ -110,7 +110,7 @@ export default function AuthoritySection() {
               key={stat.label}
               variants={item}
               whileHover={{ scale: 1.03 }}
-              className="group relative overflow-hidden rounded-2xl border border-[#1F2937] bg-[#0D0D0D] p-6 transition-all duration-300 hover:border-[#6366F1]/40"
+              className="group relative overflow-hidden rounded-2xl border border-[#1F2937] bg-[#0D0D0D] p-4 sm:p-6 transition-all duration-300 hover:border-[#6366F1]/40"
               onMouseEnter={(e) => {
                 e.currentTarget.style.boxShadow = '0 0 30px rgba(99,102,241,0.15)'
               }}

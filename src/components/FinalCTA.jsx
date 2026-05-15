@@ -4,7 +4,7 @@ import WhatsAppIcon from './WhatsAppIcon'
 
 export default function FinalCTA() {
   return (
-    <section className="relative overflow-hidden px-6 py-28">
+    <section className="relative overflow-hidden px-6 py-16 lg:py-28">
       {/* Gradient background */}
       <div
         className="absolute inset-0"

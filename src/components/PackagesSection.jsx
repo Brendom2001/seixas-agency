@@ -52,7 +52,7 @@ const packages = [
 
 export default function PackagesSection() {
   return (
-    <section className="bg-[#111827] px-6 py-24">
+    <section className="bg-[#111827] px-6 py-16 lg:py-24">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <motion.div
@@ -60,7 +60,7 @@ export default function PackagesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="mb-14 text-center"
+          className="mb-10 lg:mb-14 text-center"
         >
           <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
             O que está incluso
