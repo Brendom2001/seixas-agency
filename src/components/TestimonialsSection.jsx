@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { useState, useEffect, useCallback } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 
 const testimonials = [
   {
@@ -42,6 +43,29 @@ function StarRating() {
   )
 }
 
+function TestimonialCard({ t }) {
+  return (
+    <div className="flex flex-col rounded-2xl border border-[#1F2937] bg-[#0D0D0D] p-7 h-full">
+      <StarRating />
+      <p className="my-5 flex-1 text-sm leading-relaxed text-[#9CA3AF]">"{t.text}"</p>
+      <div className="flex items-center gap-3 border-t border-[#1F2937] pt-5">
+        <div
+          className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold text-white"
+          style={{ backgroundColor: t.avatarBg }}
+        >
+          {t.avatar}
+        </div>
+        <div>
+          <div className="font-heading text-sm font-bold text-[#F9FAFB]">{t.name}</div>
+          <div className="text-xs text-[#9CA3AF]">
+            {t.role} · {t.city}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 const container = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.12 } },
@@ -53,6 +77,32 @@ const item = {
 }
 
 export default function TestimonialsSection() {
+  const [active, setActive] = useState(0)
+  const [direction, setDirection] = useState(1)
+
+  const goTo = useCallback(
+    (index) => {
+      setDirection(index > active ? 1 : -1)
+      setActive(index)
+    },
+    [active],
+  )
+
+  // Auto-advance no mobile (inofensivo no desktop pois o carrossel fica hidden)
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setDirection(1)
+      setActive((prev) => (prev + 1) % testimonials.length)
+    }, 4500)
+    return () => clearInterval(timer)
+  }, [])
+
+  const slideVariants = {
+    enter: (dir) => ({ x: dir > 0 ? '60%' : '-60%', opacity: 0 }),
+    center: { x: 0, opacity: 1 },
+    exit: (dir) => ({ x: dir > 0 ? '-60%' : '60%', opacity: 0 }),
+  }
+
   return (
     <section className="bg-[#111827] px-6 py-24">
       <div className="max-w-6xl mx-auto">
@@ -72,19 +122,54 @@ export default function TestimonialsSection() {
           </h2>
         </motion.div>
 
-        {/* Cards */}
+        {/* ── Mobile: carrossel com slide ── */}
+        <div className="lg:hidden">
+          <div className="relative overflow-hidden min-h-[300px]">
+            <AnimatePresence custom={direction} mode="wait" initial={false}>
+              <motion.div
+                key={active}
+                custom={direction}
+                variants={slideVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                transition={{ duration: 0.35, ease: 'easeInOut' }}
+              >
+                <TestimonialCard t={testimonials[active]} />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Dots de navegação */}
+          <div className="mt-6 flex items-center justify-center gap-2">
+            {testimonials.map((_, i) => (
+              <button
+                key={i}
+                onClick={() => goTo(i)}
+                aria-label={`Ir para depoimento ${i + 1}`}
+                className={`rounded-full transition-all duration-300 ${
+                  i === active
+                    ? 'w-6 h-2 bg-[#6366F1]'
+                    : 'w-2 h-2 bg-[#374151] hover:bg-[#6366F1]/50'
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* ── Desktop: grid de 3 colunas ── */}
         <motion.div
           variants={container}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
-          className="grid gap-6 lg:grid-cols-3"
+          className="hidden lg:grid lg:grid-cols-3 gap-6"
         >
           {testimonials.map((t) => (
             <motion.div
               key={t.name}
               variants={item}
-              className="flex flex-col rounded-2xl border border-[#1F2937] bg-[#0D0D0D] p-7 transition-all duration-300 hover:border-[#6366F1]/30"
+              className="transition-all duration-300 hover:border-[#6366F1]/30"
               onMouseEnter={(e) => {
                 e.currentTarget.style.boxShadow = '0 0 30px rgba(99,102,241,0.1)'
               }}
@@ -92,29 +177,7 @@ export default function TestimonialsSection() {
                 e.currentTarget.style.boxShadow = 'none'
               }}
             >
-              {/* Stars */}
-              <StarRating />
-
-              {/* Quote */}
-              <p className="my-5 flex-1 text-sm leading-relaxed text-[#9CA3AF]">
-                "{t.text}"
-              </p>
-
-              {/* Author */}
-              <div className="flex items-center gap-3 border-t border-[#1F2937] pt-5">
-                <div
-                  className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full font-heading text-sm font-bold text-white"
-                  style={{ backgroundColor: t.avatarBg }}
-                >
-                  {t.avatar}
-                </div>
-                <div>
-                  <div className="font-heading text-sm font-bold text-[#F9FAFB]">{t.name}</div>
-                  <div className="text-xs text-[#9CA3AF]">
-                    {t.role} · {t.city}
-                  </div>
-                </div>
-              </div>
+              <TestimonialCard t={t} />
             </motion.div>
           ))}
         </motion.div>

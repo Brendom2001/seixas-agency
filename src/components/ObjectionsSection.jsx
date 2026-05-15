@@ -1,6 +1,7 @@
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 
-const objections = [
+const faqs = [
   {
     icon: '📸',
     question: 'Já tenho Instagram, preciso mesmo de um site?',
@@ -19,9 +20,35 @@ const objections = [
     answer:
       'Nosso prazo médio é de 7 dias corridos. Você só precisa responder algumas perguntas sobre seu negócio e nós cuidamos do resto — design, textos, configuração, domínio e hospedagem.',
   },
+  {
+    icon: '🔒',
+    question: 'E se eu não gostar do resultado?',
+    answer:
+      'Trabalhamos com etapas de aprovação: você vê o layout antes de qualquer desenvolvimento e solicita ajustes. O projeto só avança quando você estiver satisfeito. Sem surpresas no final.',
+  },
 ]
 
+function ChevronIcon({ open }) {
+  return (
+    <motion.svg
+      animate={{ rotate: open ? 180 : 0 }}
+      transition={{ duration: 0.25, ease: 'easeInOut' }}
+      className="h-5 w-5 flex-shrink-0 text-[#6366F1]"
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M5 8l5 5 5-5" />
+    </motion.svg>
+  )
+}
+
 export default function ObjectionsSection() {
+  const [openIndex, setOpenIndex] = useState(0)
+
+  const toggle = (i) => setOpenIndex(openIndex === i ? null : i)
+
   return (
     <section
       className="px-6 py-24 relative overflow-hidden"
@@ -40,45 +67,64 @@ export default function ObjectionsSection() {
           className="mb-14 text-center"
         >
           <span className="mb-4 inline-block rounded-full border border-[#6366F1]/25 bg-[#6366F1]/10 px-4 py-1.5 text-sm font-medium text-[#818CF8]">
-            Tire suas dúvidas
+            Perguntas frequentes
           </span>
           <h2 className="font-heading text-3xl font-bold text-[#F9FAFB] sm:text-4xl">
             Você pode estar pensando...
           </h2>
         </motion.div>
 
-        {/* Objection blocks */}
-        <div className="max-w-3xl mx-auto space-y-5">
-          {objections.map((obj, i) => (
-            <motion.div
-              key={obj.question}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.6, ease: 'easeOut', delay: i * 0.1 }}
-              className="rounded-2xl border border-[#1F2937] bg-[#111827] p-6 sm:p-8 transition-all duration-300 hover:border-[#6366F1]/25"
-              onMouseEnter={(e) => {
-                e.currentTarget.style.boxShadow = '0 0 25px rgba(99,102,241,0.08)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.boxShadow = 'none'
-              }}
-            >
-              <div className="flex items-start gap-4">
-                {/* Icon */}
-                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[#6366F1]/15 text-2xl border border-[#6366F1]/20">
-                  {obj.icon}
-                </div>
-
-                <div>
-                  <h3 className="font-heading mb-3 text-lg font-bold text-[#F9FAFB]">
-                    "{obj.question}"
+        {/* Accordion */}
+        <div className="max-w-3xl mx-auto space-y-3">
+          {faqs.map((faq, i) => {
+            const isOpen = openIndex === i
+            return (
+              <motion.div
+                key={faq.question}
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.6, ease: 'easeOut', delay: i * 0.08 }}
+                className={`rounded-2xl border bg-[#111827] transition-colors duration-300 ${
+                  isOpen ? 'border-[#6366F1]/40' : 'border-[#1F2937] hover:border-[#6366F1]/20'
+                }`}
+                style={isOpen ? { boxShadow: '0 0 25px rgba(99,102,241,0.08)' } : {}}
+              >
+                {/* Cabeçalho clicável */}
+                <button
+                  onClick={() => toggle(i)}
+                  className="flex w-full items-center gap-4 p-6 text-left"
+                  aria-expanded={isOpen}
+                >
+                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-[#6366F1]/15 text-2xl border border-[#6366F1]/20">
+                    {faq.icon}
+                  </div>
+                  <h3 className="font-heading flex-1 text-base font-bold text-[#F9FAFB] sm:text-lg">
+                    "{faq.question}"
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#9CA3AF]">{obj.answer}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
+                  <ChevronIcon open={isOpen} />
+                </button>
+
+                {/* Conteúdo expansível */}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      key="content"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: 'easeInOut' }}
+                      style={{ overflow: 'hidden' }}
+                    >
+                      <div className="px-6 pb-6 pl-[76px]">
+                        <p className="text-sm leading-relaxed text-[#9CA3AF]">{faq.answer}</p>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            )
+          })}
         </div>
       </div>
     </section>

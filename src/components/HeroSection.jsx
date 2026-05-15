@@ -47,7 +47,7 @@ export default function HeroSection() {
             className="font-heading mb-6 text-4xl font-bold leading-[1.08] text-[#F9FAFB] sm:text-5xl lg:text-[3.4rem]"
           >
             Seu negócio merece um site que{' '}
-            <span className="text-[#6366F1]">realmente traz clientes</span>
+            <span className="gradient-text-animated">realmente traz clientes</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -99,6 +99,28 @@ export default function HeroSection() {
             <WhatsAppIcon className="h-6 w-6 flex-shrink-0" />
             Quero um site que vende
           </motion.a>
+
+          {/* Mini stats — apenas mobile (substitui o mockup que fica hidden) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6, ease: 'easeOut' }}
+            className="mt-10 grid grid-cols-3 gap-3 lg:hidden"
+          >
+            {[
+              { number: '20+', label: 'sites entregues' },
+              { number: '7 dias', label: 'prazo médio' },
+              { number: '100%', label: 'mobile first' },
+            ].map((s) => (
+              <div
+                key={s.label}
+                className="rounded-xl border border-[#1F2937] bg-[#111827] p-3 text-center"
+              >
+                <div className="font-heading text-base font-bold text-[#6366F1]">{s.number}</div>
+                <div className="mt-0.5 text-[11px] leading-tight text-[#9CA3AF]">{s.label}</div>
+              </div>
+            ))}
+          </motion.div>
         </div>
 
         {/* Right — Visual Mockup */}
